@@ -18,11 +18,11 @@ app.use("/servers", serverRoutes);
 
 // Halaman utama
 app.get("/", (req, res) => {
-  res.send("Task Management API");
+  res.send("Task Management API berhasil berjalan!");
 });
 
-// Jalankan server
-const PORT = 3000;
+// Port Railway
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server berjalan pada port ${PORT}`);
