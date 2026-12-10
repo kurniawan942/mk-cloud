@@ -1,0 +1,37 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #212529;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.navbar {
+  padding: 15px 25px;
+}
+
+.sidebar {
+  width: 230px;
+  min-height: calc(100vh - 56px);
+  flex-shrink: 0;
+}
+
+.sidebar .nav-link {
+  color: white;
+  text-decoration: none;
+  padding: 12px;
+}
+
+.sidebar .nav-link:hover {
+  background-color: #343a40;
+  border-radius: 5px;
+}

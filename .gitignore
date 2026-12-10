@@ -1,0 +1,50 @@
+# Node Modules
+node_modules/
+
+# Environment Variables
+.env
+.env.*
+
+# Allow example environment files
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Build
+dist/
+build/
+
+# Vite
+.vite/
+
+# Prisma
+backend/prisma/dev.db
+backend/prisma/dev.db-journal
+
+# Backup and personal data
+backend_backup
+users.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Prisma generated files
+backend/generated/prisma/
+
+# Backup files
+*.backup
+*.backup.*
+*.backup*
+
+# Backup migrations
+backend/prisma/migrations_backup/
+
+# Duplicate frontend project
+frontend/src/frontend/

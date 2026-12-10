@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model mahasiswa {
+  id         Int       @id @default(autoincrement())
+  nama       String    @db.VarChar(100)
+  nim        String    @unique @db.VarChar(20)
+  jurusan    String?   @db.VarChar(100)
+  created_at DateTime? @default(now()) @db.Timestamp(6)
+}
+
+model playing_with_neon {
+  id    Int    @id @default(autoincrement())
+  name  String
+  value Float? @db.Real
+}
+
+model Task {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  completed   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+model Server {
+  id        Int      @id @default(autoincrement())
+  name      String
+  provider  String
+  region    String
+  os        String
+  cpu       Int
+  ram       Int
+  storage   Int
+  status    String   @default("Running")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

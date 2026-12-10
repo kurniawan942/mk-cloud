@@ -1,0 +1,11 @@
+function App() {
+  return (
+    <div className="container mt-5">
+      <h1>
+     Iot Server Monitoring Dashboard</h1>
+      <pFrontend React berhasil dijalankan.</p>
+    </div>
+  );
+}
+export default App;
+
