@@ -1,7 +1,16 @@
 
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate
+} from "react-router-dom";
+
 import MainLayout from "./layouts/MainLayout";
 import Dashboard from "./pages/Dashboard";
+import Servers from "./pages/Servers";
+import AddServer from "./pages/AddServer";
+import EditServer from "./pages/EditServer";
 
 function App() {
   return (
@@ -20,7 +29,7 @@ function App() {
           path="/servers"
           element={
             <MainLayout>
-              <Dashboard />
+              <Servers />
             </MainLayout>
           }
         />
@@ -29,12 +38,24 @@ function App() {
           path="/servers/add"
           element={
             <MainLayout>
-              <Dashboard />
+              <AddServer />
             </MainLayout>
           }
         />
 
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route
+          path="/servers/edit/:id"
+          element={
+            <MainLayout>
+              <EditServer />
+            </MainLayout>
+          }
+        />
+
+        <Route
+          path="*"
+          element={<Navigate to="/" replace />}
+        />
       </Routes>
     </BrowserRouter>
   );
