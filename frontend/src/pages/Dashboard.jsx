@@ -1,21 +1,31 @@
+
 import { useEffect, useState } from "react";
 import DashboardCard from "../components/DashboardCard";
-import ServerForm from "../components/ServerForm";
-import ServerTable from "../components/ServerTable";
+import TaskForm from "../components/TaskForm";
+import TaskTable from "../components/TaskTable";
 import api from "../services/api";
 
 function Dashboard() {
   const [servers, setServers] = useState([]);
-  const [editingServer, setEditingServer] = useState(null);
+  const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(false);
 
   const loadServers = async () => {
     try {
-      setLoading(true);
       const response = await api.get("/servers");
       setServers(response.data);
     } catch (error) {
-      console.error("Gagal mengambil data:", error);
+      console.error("Gagal mengambil data server:", error);
+    }
+  };
+
+  const loadTasks = async () => {
+    try {
+      setLoading(true);
+      const response = await api.get("/tasks");
+      setTasks(response.data);
+    } catch (error) {
+      console.error("Gagal mengambil data task:", error);
     } finally {
       setLoading(false);
     }
@@ -23,12 +33,14 @@ function Dashboard() {
 
   useEffect(() => {
     loadServers();
+    loadTasks();
   }, []);
 
   return (
     <div>
       <h2 className="mb-4">Dashboard Management Server</h2>
 
+      {/* Statistik Server */}
       <div className="row g-3">
         <DashboardCard
           title="Total Server"
@@ -38,38 +50,34 @@ function Dashboard() {
 
         <DashboardCard
           title="Running"
-          value={servers.filter(server => server.status === "Running").length}
+          value={0}
           color="success"
         />
 
         <DashboardCard
           title="Stopped"
-          value={servers.filter(server => server.status === "Stopped").length}
+          value={0}
           color="danger"
         />
 
         <DashboardCard
           title="Maintenance"
-          value={servers.filter(server => server.status === "Maintenance").length}
+          value={0}
           color="warning"
         />
       </div>
 
-      <ServerForm
-        editingServer={editingServer}
-        setEditingServer={setEditingServer}
-        loadServers={loadServers}
-      />
+      {/* Form Tambah Task */}
+      <TaskForm loadTasks={loadTasks} />
 
-      <ServerTable
-        servers={servers}
+      {/* Daftar Task */}
+      <TaskTable
+        tasks={tasks}
         loading={loading}
-        onEdit={setEditingServer}
-        loadServers={loadServers}
+        loadTasks={loadTasks}
       />
     </div>
   );
 }
 
 export default Dashboard;
-
